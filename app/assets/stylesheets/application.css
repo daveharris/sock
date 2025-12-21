@@ -8,3 +8,28 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+:root {
+  --pico-green-500: #076431;
+  --pico-red-500: #973102;
+  --pico-grey-500: #585850;
+}
+
+body {
+  background: url("/images/santa-candycane.jpg");
+
+  min-height: 100vh;
+  background-repeat: repeat;
+}
+
+.grey {
+  color: var(--pico-grey-500);
+}
+
+.green {
+  color: var(--pico-green-500);
+}
+
+.red {
+  color: var(--pico-red-500);
+}
