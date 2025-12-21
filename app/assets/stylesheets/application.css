@@ -8,3 +8,14 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+body {
+  background:
+    /* linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), */
+    url("/images/background.png");
+
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
