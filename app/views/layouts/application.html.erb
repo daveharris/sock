@@ -25,7 +25,14 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <main class="container">
-    <%= yield %>
-  </main>
+  <body>
+    <main class="fluid-container">
+      <% if flash[:alert].present? %>
+        <%= content_tag :article, flash[:alert].html_safe, class: "flash", data: { type: "alert" } %>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+
 </html>

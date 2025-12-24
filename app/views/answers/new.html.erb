@@ -1,0 +1,30 @@
+<h1>Welcome to the <br/>Sock Game</h1>
+
+<%= form_with model: @answer, data: {turbo: "false"} do |f| %>
+
+  <article>
+    <section>
+      <h2>Your Name</h2>
+      <%= f.text_field :name, required: true %>
+    </section>
+
+
+    <section>
+      <hr />
+      <% Answer::ANSWER_COUNT.times do |i| %>
+        <h2>
+          Sock <%= i + 1 %>
+        </h2>
+        <%= text_field_tag "answer[answers][]", @answer.answers&.[](i) %>
+      <% end %>
+    </section>
+
+
+    <section>
+      <hr />
+      <%= f.submit "Submit" %>
+    </section>
+
+  </article>
+
+<% end %>
