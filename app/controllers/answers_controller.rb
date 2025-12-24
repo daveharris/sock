@@ -1,4 +1,8 @@
 class AnswersController < ApplicationController
+  def index
+    @answers = Answer.order(created_at: :desc)
+  end
+
   def new
     @answer = Answer.new
   end
