@@ -9,17 +9,38 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
-:root {
+[data-theme=light],
+:root:not([data-theme=dark]),
+:host:not([data-theme=dark]) {
+  color-scheme: light;
+
   --pico-green-500: #076431;
   --pico-red-500: #973102;
   --pico-grey-500: #585850;
+  --darker: rgba(0, 0, 0, 0.15);
+
+  /* --pico-card-sectioning-background-color: var(--darker); */
+  --pico-card-background-color: var(--darker);
+
+  --pico-form-element-background-color: rgba(255, 255, 255, 0.7);
+  --pico-form-element-border-color: rgba(0, 0, 0, 0.25);
+
+  --pico-form-element-invalid-border-color: var(--pico-red-500);
+  --pico-form-element-invalid-active-border-color: var(--pico-red-500);
+  --pico-form-element-invalid-focus-color: var(--pico-form-element-invalid-active-border-color);
+
+  input[aria-invalid="true"]+small {
+    --pico-del-color: var(--pico-red-500);
+  }
 }
 
-body {
+.fluid-container {
   background: url("/images/santa-candycane.jpg");
-
+  background-position: top;
   min-height: 100vh;
   background-repeat: repeat;
+
+  padding: var(--pico-spacing);
 }
 
 .grey {
@@ -32,4 +53,47 @@ body {
 
 .red {
   color: var(--pico-red-500);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Candy Cane (Unregistered)', sans-serif;
+  color: var(--pico-red-500);
+}
+
+button,
+input[type="submit"],
+input[type="button"],
+input[type="reset"] {
+  font-family: 'Candy Cane (Unregistered)', sans-serif;
+  font-size: larger;
+  text-transform: uppercase;
+}
+
+input,
+textarea,
+select {
+  backdrop-filter: blur(1px);
+}
+
+hr {
+  border-color: var(--pico-grey-500);
+}
+
+article.flash {
+  font-family: 'Candy Cane (Unregistered)', sans-serif;
+  color: white;
+  font-size: larger;
+
+  &[data-type=notice] {
+    background-color: var(--pico-green-500);
+  }
+
+  &[data-type=alert] {
+    background-color: var(--pico-red-500);
+  }
 }

@@ -7,7 +7,7 @@ class AnswersController < ApplicationController
     @answer = Answer.new(answer_params)
 
     if @answer.save
-      redirect_to root_path, notice: "Answer submitted Good luck!"
+      redirect_to root_path, notice: "Answer submitted<br/><br/> Good luck!"
     else
       render :new, status: :unprocessable_entity
     end

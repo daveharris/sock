@@ -1,1 +1,5 @@
 <h1>Merry Christmas</h1>
+
+<% if flash[:notice].present? %>
+  <%= content_tag :article, flash[:notice].html_safe, class: "flash", data: { type: "notice" } %>
+<% end %>
